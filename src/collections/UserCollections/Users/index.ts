@@ -62,7 +62,7 @@ export const UsersCollectionConfig: CollectionConfig<'users'> = {
     read: ({ req }) => {
       if (isUserCollection({ req })) return is().Role.ManagerOrSelf({ req })
       if (isDashboard({ req })) return is().Role.Manager({ req })
-      return true
+      return is().User({req})
     },
     update: is().Role.DirectorOrSelf,
   },
