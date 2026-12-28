@@ -38,12 +38,7 @@ const UserInvitationsCollectionConfig: CollectionConfig<'user-invitations'> = {
   },
   timestamps: true,
   access: {
-    read: ({ req }) => {
-      if (req.user) {
-        return is().Role.Manager({ req })
-      }
-      return true
-    },
+    read: is().Role.Manager,
     create: is().Role.Manager,
     delete: is().Role.Director,
     update: () => false,

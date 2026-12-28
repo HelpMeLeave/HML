@@ -13,7 +13,7 @@ export const DonationsCollectionConfig: CollectionConfig<'donations'> = {
     defaultColumns: ['paymentId', 'donationDate', 'amount'],
   },
   access: {
-    read: (args) => is().Location.NotAdmin(args) || is().Role.Director(args),
+    read: is().Role.Director,
     update: is().Role.Director,
   },
   defaultPopulate: {
@@ -61,7 +61,7 @@ export const SupporterCollectionConfig: CollectionConfig<'supporter'> = {
     total: true,
   },
   access: {
-    read: (args) => is().Location.NotAdmin(args) || is().Role.Director(args),
+    read: is().Role.Director,
     update: is().Role.Director,
   },
   labels: {
